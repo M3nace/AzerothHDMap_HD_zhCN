@@ -6,7 +6,6 @@
 unexplored Simplified Chinese maps) and en_out (upscaled English 1429 and 1453).
 <base_icon> is the icon.png of AzerothHDMap_HD_frFR: its flag and plaque text are replaced.
 """
-import math
 import os
 import sys
 
@@ -52,15 +51,9 @@ def make_icon():
     im = Image.open(BASE).convert("RGB")
     cx, cy, r, k = 889, 144, 85, 4                # the flag's disc, drawn 4x and scaled down
     n = 2 * r * k
-    flag = Image.new("RGB", (n, n), (238, 28, 37))
+    flag = Image.new("RGB", (n, n), (28, 58, 120))
     d = ImageDraw.Draw(flag)
-    def star(x, y, s, turn):
-        d.polygon([(x + s * (1 if k % 2 == 0 else .382) * math.sin(turn + k * math.pi / 5),
-                    y - s * (1 if k % 2 == 0 else .382) * math.cos(turn + k * math.pi / 5)) for k in range(10)],
-                  fill=(255, 222, 0))
-    star(n * .37, n * .45, n * .19, 0)
-    for x, y in ((.62, .22), (.72, .35), (.72, .52), (.62, .65)):
-        star(n * x, n * y, n * .06, math.atan2(.37 - x, y - .45) + math.pi / 5)
+    d.text((n / 2, n / 2), "简", font=ImageFont.truetype(FB, round(n * .62)), fill=(255, 226, 150), anchor="mm")
     m = Image.new("L", (n, n), 0)
     ImageDraw.Draw(m).ellipse((0, 0, n - 1, n - 1), fill=255)
     size = (2 * r, 2 * r)
