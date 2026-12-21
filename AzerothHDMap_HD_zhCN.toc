@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Azeroth HD Map - HD style (简体中文)
+## Title-zhCN: Azeroth HD Map - HD 风格（简体中文）
+## Notes: Simplified Chinese HD maps for Azeroth HD Map: the game's Simplified Chinese map art, upscaled 4x with Real-ESRGAN. Requires Azeroth HD Map.
+## Notes-zhCN: Azeroth HD Map 的简体中文高清地图：使用游戏自带的简体中文地图，经 Real-ESRGAN 放大 4 倍。需要 Azeroth HD Map。
+## IconTexture: Interface\AddOns\AzerothHDMap\Media\icon
+## Author: M3nace
+## Version: @project-version@
+## Dependencies: AzerothHDMap
+## SavedVariables: AzerothHDMapCNDB
+
+Manifest.lua
+Language.lua
